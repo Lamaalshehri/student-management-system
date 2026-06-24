@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Student Management System</h1>
+
+    <div class="top-bar">
+        <div class="stats">
+            <p>Total Students: <span id="totalStudents">0</span></p>
+        </div>
+
+        <button onclick="toggleDarkMode()" id="darkBtn">Dark Mode</button>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <div class="search-container">
+        <input type="text" id="searchInput"
+               placeholder="Search by Name, ID or Major"
+               onkeyup="searchStudent()">
+    </div>
+
+    <div class="form-container">
+
+        <input type="text" id="studentId" placeholder="Student ID">
+
+        <input type="text" id="studentName" placeholder="Student Name">
+
+        <input type="text" id="studentMajor" placeholder="Major">
+
+        <button onclick="addStudent()" id="addBtn">
+            Add Student
+        </button>
+
+        <button onclick="updateStudent()"
+                id="updateBtn"
+                style="display:none;">
+            Update Student
+        </button>
+
+        <button onclick="exportData()">
+            Export Data
+        </button>
+
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Major</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentTable"></tbody>
+    </table>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
